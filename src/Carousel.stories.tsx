@@ -1,24 +1,17 @@
 // biome-ignore-all lint/suspicious/noArrayIndexKey: Demo slides have fixed positional identities.
-import type { Meta, StoryObj } from '@storybook/react';
-import { useRef, useState, useSyncExternalStore } from 'react';
-import type {
-  CarouselArrowSlotProps,
-  CarouselHandle,
-  CarouselPaginationSlotProps,
-  CarouselPlayPauseSlotProps,
-} from './index';
-import { Carousel, DefaultDot, useCarouselSlide } from './index';
 
-const Arrow = ({ direction, onPress, disabled, accessibilityLabel }: CarouselArrowSlotProps) => (
-  <button type="button" aria-label={accessibilityLabel} disabled={disabled} onClick={onPress}>
-    {direction === 'next' ? '→' : '←'}
-  </button>
-);
-const PlayPause = ({ onPress, isPlaying, accessibilityLabel }: CarouselPlayPauseSlotProps) => (
-  <button type="button" onClick={onPress} aria-label={accessibilityLabel}>
-    {isPlaying ? 'Pause' : 'Play'}
-  </button>
-);
+import type { Meta, StoryObj } from '@storybook/react';
+import type { CSSProperties } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
+import {
+  DemoArrow as Arrow,
+  DemoDot,
+  DemoPlayPause as PlayPause,
+  TimedDot,
+} from '../.storybook/demo-controls';
+import type { CarouselHandle, CarouselPaginationSlotProps } from './index';
+import { Carousel, useCarouselSlide } from './index';
+
 const Progress = ({ autoPlayState, page, pageCount }: CarouselPaginationSlotProps) => {
   const value = useSyncExternalStore(
     autoPlayState?.progress.subscribe ?? (() => () => {}),
@@ -26,34 +19,30 @@ const Progress = ({ autoPlayState, page, pageCount }: CarouselPaginationSlotProp
     () => 0,
   );
   return (
-    <label>
+    <label className="sb-progress">
       Page {page + 1} / {pageCount}{' '}
       <progress aria-label="Time before next page" value={value} max={1} />
     </label>
   );
 };
-const colors = ['#114b5f', '#7b2d65', '#216348', '#824b15', '#43378c', '#9b2d3c'];
 const Panel = ({ index, title }: { index: number; title?: string }) => (
   <div
-    style={{
-      background: colors[index % colors.length],
-      color: 'white',
-      minHeight: 220,
-      display: 'grid',
-      placeItems: 'center',
-      borderRadius: 16,
-      padding: 16,
-      boxSizing: 'border-box',
-    }}
+    className="sb-panel"
+    style={{ '--sb-panel-background': `var(--sb-panel-${index % 6})` } as CSSProperties}
   >
+    <span className="sb-panel__number" aria-hidden="true">
+      {String(index + 1).padStart(2, '0')}
+    </span>
+    <span className="sb-panel__eyebrow">REACROUSEL / PLAYGROUND</span>
     <h2>{title ?? `Slide ${index + 1}`}</h2>
+    <p>Your content. Your design system.</p>
   </div>
 );
 const slides = Array.from({ length: 7 }, (_, index) => <Panel key={index} index={index} />);
 const meta = {
   title: 'Carousel',
   component: Carousel,
-  args: { children: slides, components: { Arrow, Dot: DefaultDot }, style: { maxWidth: 900 } },
+  args: { children: slides, components: { Arrow, Dot: DemoDot }, style: { maxWidth: 900 } },
   parameters: {
     docs: {
       description: {
@@ -78,7 +67,7 @@ export const AutoPlay: Story = {
   args: {
     autoPlay: true,
     loop: true,
-    components: { Arrow, Dot: DefaultDot, PlayPauseControl: PlayPause },
+    components: { Arrow, Dot: DemoDot, PlayPauseControl: PlayPause },
     interval: 2500,
   },
 };
@@ -86,6 +75,17 @@ export const AutoPlayProgress: Story = {
   args: {
     ...AutoPlay.args,
     components: { Arrow, Pagination: Progress, PlayPauseControl: PlayPause },
+  },
+};
+export const AutoPlayTimedDots: Story = {
+  args: { ...AutoPlay.args, components: { Arrow, Dot: TimedDot, PlayPauseControl: PlayPause } },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Each selected dot displays the actual remaining autoplay time. Hover or focus pauses the clock; leaving resumes it.',
+      },
+    },
   },
 };
 export const CardSwipe: Story = { args: { mode: 'card', loop: true } };
@@ -111,14 +111,14 @@ export const Slots: Story = {
     slots: { arrows: 'above', pagination: 'overlay', playPause: 'below' },
     paginationInset: 16,
     paginationPlacement: 'top',
-    components: { Arrow, Dot: DefaultDot, PlayPauseControl: PlayPause },
+    components: { Arrow, Dot: DemoDot, PlayPauseControl: PlayPause },
     autoPlay: true,
     loop: true,
   },
 };
 export const Bleed: Story = {
   render: (args) => (
-    <div style={{ padding: 32, background: '#eee' }}>
+    <div style={{ padding: 32, background: 'var(--sb-surface-soft)' }}>
       <Carousel {...args} bleed={32} peek={32} />
     </div>
   ),
@@ -127,7 +127,7 @@ export const FillHeight: Story = {
   args: {
     style: { height: 320 },
     slideHeight: 'fill',
-    slideStyle: { background: '#ddd' },
+    slideStyle: { background: 'var(--sb-surface-soft)' },
     children: [<p key="one">Short content fills its slide</p>, <p key="two">Second page</p>],
   },
 };
@@ -225,7 +225,12 @@ export const PageLayout: Story = {
     children: slides.map((_, index) => (
       <article
         key={index}
-        style={{ height: '100%', display: 'flex', flexDirection: 'column', background: '#eee' }}
+        style={{
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          background: 'var(--sb-surface-soft)',
+        }}
       >
         <Panel index={index} />
         <footer style={{ marginTop: 'auto' }}>Page footer {index + 1}</footer>
@@ -240,7 +245,7 @@ export const InteractiveContent: Story = {
     flipTrigger: 'press',
     children: [
       <div key="form" style={{ padding: 40 }}>
-        <label>
+        <label className="sb-progress">
           Name <input defaultValue="Edit without flipping" />
         </label>
         <button type="button">Nested action</button>

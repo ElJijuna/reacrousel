@@ -16,7 +16,9 @@ test('mouse drag, keyboard and native scroll settle on a page', async ({ page })
   await track.focus();
   await page.keyboard.press('ArrowRight');
   await current(page, 2);
-  await page.waitForTimeout(800);
+  await expect
+    .poll(() => track.evaluate((element) => Math.round(element.scrollLeft - element.clientWidth)))
+    .toBe(0);
   const box = (await track.boundingBox())!;
   await page.mouse.move(box.x + box.width * 0.8, box.y + 100);
   await page.mouse.down();
@@ -127,7 +129,7 @@ test('partial infinite groups reanchor to the same content', async ({ page }) =>
         const box = slide.getBoundingClientRect();
         return box.left >= viewport.left && box.right <= viewport.right;
       })
-      .map((slide) => slide.textContent);
+      .map((slide) => slide.querySelector('h2')?.textContent);
   });
   expect(visible).toContain('Slide 7');
   await page.getByRole('button', { name: 'Next slide' }).click();

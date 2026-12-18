@@ -176,6 +176,18 @@ Root test IDs also produce a `${id}-track` viewport ID. SSR imports do not acces
 browser globals; measurement and motion preferences initialize after hydration.
 The build preserves `use client` for React Server Component consumers.
 
+## Storybook themes and recipes
+
+Storybook owns its demo design system in `.storybook/theme.css`: semantic color,
+spacing, typography and radius tokens, with a Light/Dark toolbar selector. None of
+these tokens, controls or branded assets ship in the npm package.
+
+- **Carousel → Auto Play Timed Dots** shows a dot ring driven by the actual autoplay clock.
+- **Recipes → Wrapped → Titulo** recreates the banking-app Wrapped flow with
+  eight categories, segmented progress, amount privacy, replay and an SVG summary download.
+  It uses local sample data, typography and geometric decoration, without external images,
+  app services or React Native dependencies. Hover and focus pause autoplay, as in every carousel.
+
 ## Development
 
 Node 22.13+ and npm are supported. Configuration extends `super-configs` for Biome,
