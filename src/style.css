@@ -1,0 +1,13 @@
+/* Optional reset for controls supplied by your application. Layout is self-contained. */
+.reacrousel-control {
+  font: inherit;
+  cursor: pointer;
+}
+.reacrousel-control:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+.reacrousel-control:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

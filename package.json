@@ -1,0 +1,110 @@
+{
+    "name": "reacrousel",
+    "version": "0.0.0",
+    "description": "Headless, dependency-free DOM carousel for React 18 and 19",
+    "license": "MIT",
+    "author": "pilmee <pilmee@gmail.com>",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ElJijuna/reacrousel.git"
+    },
+    "homepage": "https://eljijuna.github.io/reacrousel/",
+    "bugs": {
+        "url": "https://github.com/ElJijuna/reacrousel/issues"
+    },
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    },
+    "keywords": [
+        "react",
+        "carousel",
+        "slider",
+        "headless",
+        "accessible",
+        "virtualized"
+    ],
+    "type": "module",
+    "sideEffects": [
+        "**/*.css"
+    ],
+    "main": "./dist/reacrousel.cjs",
+    "module": "./dist/reacrousel.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/reacrousel.js",
+            "require": "./dist/reacrousel.cjs"
+        },
+        "./style.css": "./dist/style.css",
+        "./package.json": "./package.json"
+    },
+    "files": [
+        "dist",
+        "README.md",
+        "LICENSE"
+    ],
+    "engines": {
+        "node": ">=22.13.0"
+    },
+    "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0",
+        "react-dom": "^18.0.0 || ^19.0.0"
+    },
+    "scripts": {
+        "dev": "storybook dev -p 6006",
+        "build": "tsc -p tsconfig.build.json --noEmit && vite build",
+        "build:storybook": "storybook build",
+        "test": "jest",
+        "test:watch": "jest --watch",
+        "test:coverage": "jest --coverage",
+        "lint": "eslint . && biome check .",
+        "lint:fix": "eslint . --fix && biome check --write .",
+        "format": "biome format --write .",
+        "typecheck": "tsc --noEmit",
+        "prepublishOnly": "npm run typecheck && npm test && npm run build && npm run test:package",
+        "test:e2e": "playwright test",
+        "test:package": "node scripts/check-package.mjs",
+        "release": "semantic-release",
+        "lint:md": "markdownlint-cli2 README.md",
+        "format:check": "biome check ."
+    },
+    "devDependencies": {
+        "@biomejs/biome": "^2.4.13",
+        "@semantic-release/changelog": "^7.0.0",
+        "@semantic-release/git": "^11.0.1",
+        "@storybook/addon-a11y": "^10.6.0",
+        "@storybook/react-vite": "^10.6.0",
+        "@testing-library/jest-dom": "^7.0.1",
+        "@testing-library/react": "^16.3.3",
+        "@testing-library/user-event": "^14.6.7",
+        "@types/jest": "^30.0.0",
+        "@types/react": "^19.3.0",
+        "@types/react-dom": "^19.3.0",
+        "@vitejs/plugin-react": "^6.1.1",
+        "eslint": "^10.11.0",
+        "identity-obj-proxy": "^3.0.0",
+        "jest": "^30.5.2",
+        "jest-environment-jsdom": "^30.5.2",
+        "react": "^19.3.0",
+        "react-dom": "^19.3.0",
+        "semantic-release": "^25.0.9",
+        "storybook": "^10.6.0",
+        "super-configs": "^1.26.1",
+        "ts-jest": "^29.4.13",
+        "typescript": "^6.0.2",
+        "vite": "^8.3.1",
+        "vite-plugin-dts": "^5.1.1",
+        "@playwright/test": "^1.49.0",
+        "@storybook/addon-docs": "^10.6.0",
+        "@commitlint/cli": "^19.0.0",
+        "@commitlint/config-conventional": "^19.0.0",
+        "markdownlint-cli2": "^0.23.0",
+        "@semantic-release/github": "^12.0.0",
+        "@semantic-release/npm": "^13.0.0",
+        "@semantic-release/commit-analyzer": "^13.0.0",
+        "@semantic-release/release-notes-generator": "^14.0.0",
+        "conventional-changelog-conventionalcommits": "^9.0.0"
+    }
+}

@@ -1,0 +1,29 @@
+{
+    "extends": ["super-configs/biome"],
+    "files": {
+        "includes": [
+            "!dist",
+            "!coverage",
+            "!node_modules",
+            "!storybook-static",
+            "!playwright-report",
+            "!test-results",
+            "!package-lock.json"
+        ]
+    },
+    "overrides": [
+        {
+            "includes": ["**/*.test.ts", "**/*.test.tsx", "e2e/**"],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "noNonNullAssertion": "off"
+                    },
+                    "correctness": {
+                        "noComponentHookFactories": "off"
+                    }
+                }
+            }
+        }
+    ]
+}
