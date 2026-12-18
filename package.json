@@ -1,6 +1,6 @@
 {
     "name": "reacrousel",
-    "version": "0.0.0",
+    "version": "1.0.0",
     "description": "Headless, dependency-free DOM carousel for React 18 and 19",
     "license": "MIT",
     "author": "pilmee <pilmee@gmail.com>",
